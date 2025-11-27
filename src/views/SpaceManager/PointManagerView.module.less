@@ -1,0 +1,184 @@
+.pointManager {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .titleWrap {
+    >div:first-child {
+      font-size: 20px;
+      font-weight: 500;
+      color: #165DFF;
+      line-height: 28px;
+    }
+
+    >div:nth-child(2) {
+      font-size: 12px;
+      font-weight: 500;
+      color: #4B5057;
+      line-height: 17px;
+    }
+  }
+
+  .content {
+    flex: 1;
+    background-color: #fcfcfc;
+    border: 1px solid #E2E8EF;
+  }
+
+  :global {
+    .ant-slider-track {
+      background: linear-gradient(270deg, #34C8FF 0%, #1381FF 100%);
+      ;
+    }
+
+    .ant-slider-handle {
+      border: 2px solid #1381FF;
+    }
+
+    .ant-card {
+      box-shadow: 12px 8px 44px -12px rgba(27, 58, 146, 0.16);
+    }
+
+    .ant-card-head {
+      padding: 12px 32px 0px;
+      border-bottom: none;
+    }
+
+    .ant-card-body {
+      padding: 0 60px;
+    }
+
+    .ant-card-actions {
+      cursor: move;
+    }
+  }
+
+  .types {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 13px;
+    width: 388px;
+    height: 40px;
+    background: #FFFFFF;
+    box-shadow: 0px 2px 5px 0px rgba(160, 175, 201, 0.2800);
+    border-radius: 4px;
+
+    >div {
+      display: flex;
+      align-items: center;
+
+      >span {
+        margin-left: 5px;
+      }
+    }
+  }
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+
+  span {
+    color: #165DFF;
+    margin-right: 12px;
+    padding-top: 3px;
+
+    :global {
+      .iconfont {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+
+  :global {
+    .iconfont {
+      font-size: 20px;
+      color: #165DFF;
+      padding-top: 3px;
+    }
+  }
+}
+
+.tree-content {
+  padding: 0 24px 24px;
+  height: calc(100% - 100px);
+  width: 250px;
+  position: absolute;
+  left: 24px;
+  z-index: 1;
+  background-color: #fff;
+  top: 76px;
+  border-radius: 4px;
+
+  display: flex;
+  flex-direction: column;
+
+  .tree-box {
+    flex: 1;
+    overflow: auto;
+
+    &::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background-color: #C7CED8;
+    }
+  }
+
+  .search-icon {
+    cursor: pointer;
+  }
+
+  :global {
+    .ant-tree .ant-tree-node-content-wrapper.ant-tree-node-selected {
+      background-color: #165DFF;
+      color: #fff;
+    }
+
+    .ant-input-group-addon .ant-btn {
+      height: 32px;
+    }
+
+    .ant-input-affix-wrapper {
+      border-radius: 24px;
+
+      .ant-input {
+        border-radius: 24px;
+      }
+    }
+
+    .ant-input-affix-wrapper>input.ant-input {
+      padding: 3px 11px 4px 11px;
+    }
+
+    .ant-input-affix-wrapper .ant-input-prefix {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      color: rgba(0, 0, 0, 0.65);
+      line-height: 0;
+      transform: translateY(-50%);
+    }
+
+    .ant-input-affix-wrapper .ant-input-prefix {
+      left: 12px;
+    }
+
+    .ant-input-affix-wrapper .ant-input:not(:first-child) {
+      padding-left: 30px;
+    }
+
+    .ant-input-affix-wrapper .ant-input:not(:last-child) {
+      padding-right: 30px;
+    }
+  }
+}

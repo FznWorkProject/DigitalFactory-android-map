@@ -1,0 +1,6 @@
+.mapboxgl-popup-content {
+  background-color: var(--bg-3) !important;
+}
+.mapboxgl-popup-tip{
+  border-top-color: var(--bg-3) !important;
+}

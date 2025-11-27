@@ -1,0 +1,5 @@
+window.GLOBAL_CONFIG = {
+  // 接口前缀
+  // REACT_APP_API_BASE_URL:'http://192.168.9.30:30923/',
+  REACT_APP_API_BASE_URL: 'http://119.97.224.99:30061/',
+};

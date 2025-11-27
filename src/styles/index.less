@@ -1,0 +1,254 @@
+@import './iconfont/iconfont.css';
+@import './reset.less';
+@import './func.less';
+@import './variable.less';
+@import './theme/themeVariable.css';
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  // min-width: 1024px;
+  // min-height: 768px;
+  overflow: hidden;
+  background-color: var(--bg-1);
+}
+
+.item-select {
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+.f-toe1 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  word-wrap: normal;
+}
+
+.f-toe2 {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.f-toe3 {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.disable {
+  color: var(--text-color-fourth) !important;
+  cursor: no-drop !important;
+}
+
+.left-line-title {
+  display: inline-block;
+  font-size: 16px;
+  font-family: SourceHanSansCN-Medium, SourceHanSansCN;
+  font-weight: 500;
+  color: #4E5969;
+  position: relative;
+  padding-left: 16px;
+}
+
+.left-line-title::before {
+  content: '';
+  width: 4px;
+  background-color: #165DFF;
+  display: inline-block;
+  height: 16px;
+  position: absolute;
+  top: 4px;
+  left: 0;
+  border-radius: 2px;
+}
+
+.icon-btn {
+  height: 24px;
+  background-color: #fff;
+  color: #4F5A6A;
+  font-size: 14px;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid #C0BEBE;
+  cursor: pointer;
+  letter-spacing: 2px;
+
+  .iconfont {
+    font-size: 14px;
+    margin-right: 6px;
+  }
+
+  &:hover {
+    background-color: #DEE9FF;
+    border-color: #DEE9FF;
+    color: #165DFF;
+  }
+
+  &.primary {
+    border-color: #165DFF;
+    background-color: #165DFF;
+    color: #fff;
+
+    &:hover {
+      background-color: #3685FB;
+      border-color: #3685FB;
+    }
+  }
+}
+
+.scroll-style {
+  &::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #C7CED8;
+  }
+}
+
+.main-area {
+  width: 100%;
+  height: 100%;
+  padding: 0 24px 24px;
+  font-family: PingFangSC-Regular, PingFang SC;
+
+  .main-area-content {
+    height: 100%;
+    background: #FCFCFC;
+    box-shadow: 0px 9px 17px 0px #D4D9E6;
+    border-radius: 6px;
+    opacity: 0.9;
+    border: 1px solid #E2E8EF;
+    padding: 18px 24px;
+    // display: flex;
+    // flex-direction: column;
+    overflow: auto;
+
+    &::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background-color: #C7CED8;
+    }
+  }
+
+  .search-content {
+    padding-left: 16px;
+    border-bottom: 1px solid #E5E6EB;
+  }
+}
+
+.mb12 {
+  margin-bottom: 12px;
+}
+
+.mt12 {
+  margin-top: 12px;
+}
+
+.mb20 {
+  margin-bottom: 20px;
+}
+
+.mt20 {
+  margin-top: 20px;
+}
+
+.flex-center-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+
+  span {
+    font-size: 18px;
+    color: #165DFF;
+    margin-right: 12px;
+    padding-top: 3px;
+  }
+}
+
+.status-point {
+  &::before {
+    display: inline-block;
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: #165DFF;
+    margin-right: 8px;
+    margin-bottom: 1px;
+    border-radius: 50%;
+  }
+
+  &.red::before {
+    background-color: #E6404E;
+  }
+
+  &.gray::before {
+    background-color: #D6D6D6;
+  }
+}
+
+.table-operate {
+  >span {
+    cursor: pointer;
+    color: #3685FB;
+  }
+
+  .left-divide {
+    padding-left: 10px;
+    margin-left: 10px;
+    border-left: 1px solid #E6E6E6;
+  }
+
+  .right-divide {
+    padding-right: 10px;
+    margin-right: 10px;
+    border-right: 1px solid #E6E6E6;
+  }
+
+  .red {
+    color: #E52A39;
+  }
+
+  .normal {
+    color: #8C8C8C;
+  }
+}
+
+::selection {
+  background: rgba(22, 93, 255, 0.8);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: rgba(22, 93, 255, 0.8);
+  color: #165DFF;
+}
+
+::-webkit-selection {
+  background: rgba(22, 93, 255, 0.8);
+  color: #165DFF;
+}

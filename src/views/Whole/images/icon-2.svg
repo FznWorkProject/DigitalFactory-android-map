@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Payment 已完成</title>
+    <defs>
+        <circle id="path-1" cx="10" cy="10" r="10"></circle>
+        <filter x="-320.0%" y="-280.0%" width="740.0%" height="740.0%" filterUnits="objectBoundingBox" id="filter-2">
+            <feOffset dx="0" dy="8" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="20" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.0782099185 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="控件" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组">
+            <g id="Indicator" fill-rule="nonzero">
+                <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                <use fill="#DCF1DD" xlink:href="#path-1"></use>
+            </g>
+            <path d="M10.4952203,10.0319561 C9.64183208,10.0319561 8.94963034,9.34076179 8.94963034,8.48876885 C8.94963034,7.6367759 9.64183208,6.94558163 10.4952203,6.94558163 C11.3486085,6.94558163 12.0408133,7.6367759 12.0408133,8.48876885 C12.0416284,8.89836545 11.8788055,9.2911622 11.5891608,9.58155979 C11.2986979,9.87115739 10.9059594,10.034356 10.4952203,10.034356 L10.4952203,10.0319561 Z M10.4952203,4.00000301 C8.0136034,4.00240601 6.00245462,6.01038938 6,8.48876885 C6,8.85196584 6.04336488,9.21356284 6.13009465,9.56555992 C6.59238068,11.4407444 10.1229368,15.715109 10.2734866,15.8959075 C10.3291246,15.9631069 10.4125815,16.0015066 10.5001295,15.9999547 C10.5868593,16.0007066 10.6703162,15.9631069 10.7259542,15.8959075 C10.876504,15.715109 14.4070601,11.4407444 14.8701644,9.56475993 C15.1999011,8.22317105 14.8938923,6.8047828 14.0396859,5.7183918 C13.1854795,4.6320008 11.8788055,3.99840605 10.4952203,4.00000301 L10.4952203,4.00000301 Z" id="Fill-1" fill="#5FD26C"></path>
+        </g>
+    </g>
+</svg>

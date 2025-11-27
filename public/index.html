@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数字孪生工厂时空数据服务平台</title>
+  <link id="theme-base" rel="stylesheet" type="text/css" href="base.css" />
+  <!-- <link id="theme" rel="stylesheet" type="text/css" href="find-react.dark.min.css" /> -->
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+  <script type="text/javascript">
+    function h5ToAndroid(data) {
+      var result = H5ToAndroidProxy.getSelectPointInfo(data);
+    }
+
+    function transferRobotId(data) {
+      var result = H5ToAndroidProxy.getRobotID(data);
+    }
+  </script>
+  <script type="text/javascript" src="%REACT_APP_CONFIG_PATH%"></script>
+</body>
+
+</html>

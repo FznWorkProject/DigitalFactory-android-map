@@ -1,0 +1,4 @@
+window.GLOBAL_CONFIG = {
+  REACT_APP_API_BASE_URL: 'http://192.168.9.30:30020/',
+  REACT_APP_WEB_URL: 'http://192.168.9.30:30022/',
+};
