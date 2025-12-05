@@ -134,7 +134,7 @@ useEffect(() => {
       const host = url.hostname;
       const port = Number(url.port) || (url.protocol === 'wss:' ? 443 : 80);
       const path = url.pathname;
-      client = new Paho.MQTT.Client(host, port, path, clientId);
+      client = new PahoMQTT.Client(host, port, path, clientId);
 
       // 设置回调函数
       client.onConnectionLost = onConnectionLost;
