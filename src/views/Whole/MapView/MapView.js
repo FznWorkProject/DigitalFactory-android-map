@@ -85,6 +85,9 @@ export default class MapView extends Component {
     robots = []
     robotLayer = null
     robotSource = null
+    traliers = []
+    tralierSource = null
+    tralierLayer = null
     bgLayer = null
     bgSource = null
 
@@ -124,6 +127,13 @@ export default class MapView extends Component {
             zIndex: 30
         });
         this.map.addLayer(this.robotLayer);
+
+        this.tralierSource = new VectorSource({});
+        this.tralierLayer = new VectorLayer({
+            source: this.tralierSource,
+            zIndex: 30
+        });
+        this.map.addLayer(this.tralierLayer);
 
         this.bGuidSource = new VectorSource({});
         this.bGuidLayer = new VectorLayer({
@@ -189,6 +199,7 @@ export default class MapView extends Component {
         this.robots.forEach(i => {
             this.mqttService.unsubscribeTopic(`/${i.productId}/${i.deviceId}`);
         });
+        this.mqttService?.destroy();
         this.robots = [];
     }
 
@@ -300,31 +311,28 @@ export default class MapView extends Component {
         }
     }
 
-    updateTralierInfo(tralierData) {
+    updateTralierInfo(data) {
         if (this.tralierSource !== null) {
-            let selectTralier = null;
-            this.traliers.map((tralier) => {
-                if (tralier.deviceId === tralierData.deviceId) {
-                    tralier.coordinate = tralierData.coordinate;
-                    selectTralier = tralier;
-                }
-            });
-            if (selectTralier !== null) {
+            if (data != null) {
+                const coordinate = [data.xlocation, data.ylocation];
                 let matchFlag = false;
                 this.tralierSource.getFeatures().map(feature => {
-                    if (feature.get('deviceId') === selectTralier.deviceId) {
+                    if (feature.get('productId') === data.productId &&
+                        feature.get('deviceId') === data.deviceId) {
                         matchFlag = true;
-                        feature.getGeometry().setCoordinates(selectTralier.coordinate);
-                        feature.setStyle(tralierStyle());
+                        feature.getGeometry().setCoordinates(coordinate);
+                        feature.setStyle(tralierStyle(data));
                     }
                 });
                 if (!matchFlag) {
                     const feature = new Feature({
-                        geometry: new Point(selectTralier.coordinate),
+                        geometry: new Point(coordinate),
+                        label: data.deviceName
                     });
-                    feature.set('productId', selectTralier.productId);
-                    feature.set('deviceId', selectTralier.deviceId);
-                    feature.setStyle(tralierStyle());
+                    feature.set('id', data.id);
+                    feature.set('productId', data.productId);
+                    feature.set('deviceId', data.deviceId);
+                    feature.setStyle(tralierStyle(data));
                     this.tralierSource.addFeature(feature);
                 }
             }

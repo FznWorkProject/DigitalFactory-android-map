@@ -169,6 +169,7 @@ export default class MapView extends Component {
 
     componentWillUnmount() {
         this.disposerList.map(disposer => disposer());
+        this.mqttService?.destroy();
     }
 
     resetTileLayer(url, mapDetials, mapName) {

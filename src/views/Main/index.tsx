@@ -116,33 +116,100 @@ export const Index = () => {
   }, []);
 
   useEffect(() => {
-    if (websocketUrl) {
-      if (!infoRef.current?.productId || !infoRef.current?.installationId) return;
-      const topic = `/${infoRef.current?.productId}/${infoRef.current?.installationId}/robot/runtime/info`;
-      // const name = `${new Date().getTime()}client`;
-      // let str = websocketUrl.replace('ws://', '');
-      // str = str.replace('/mqtt', '');
-      // const arr = str.split(':');
-      // const client = new PahoMQTT.Client(arr[0], Number(arr[1]), name);
+  if (!websocketUrl) return;
+  if (!infoRef.current?.productId || !infoRef.current?.installationId) return;
+
+  let client = null;
+  let reconnectTimer = null;
+  let reconnectAttempts = 0;
+  const maxReconnectAttempts = 5;
+  const baseReconnectDelay = 3000;
+
+  const topic = `/${infoRef.current.productId}/${infoRef.current.installationId}/robot/runtime/info`;
+
+  const connect = () => {
+    try {
       const clientId = `client_${new Date().getTime()}`;
       const url = new URL(websocketUrl);
       const host = url.hostname;
-      const port = url.port || (url.protocol === 'wss:' ? 443 : 80);
+      const port = Number(url.port) || (url.protocol === 'wss:' ? 443 : 80);
       const path = url.pathname;
-      const client = new PahoMQTT.Client(host, Number(port), path, clientId);
-      client.connect({
+      client = new PahoMQTT.Client(host, port, path, clientId);
+
+      // 设置回调函数
+      client.onConnectionLost = onConnectionLost;
+      client.onMessageArrived = onMessageArrived;
+      const connectOptions = {
         onSuccess: () => {
-          client.subscribe(topic);
+          console.log('MQTT连接成功');
+          reconnectAttempts = 0;
+          client.subscribe(topic, { qos: 0 });
+        },
+        onFailure: (error) => {
+          console.error('MQTT连接失败:', error);
+          attemptReconnect();
         },
         useSSL: url.protocol === 'wss:',
-      });
-      client.onMessageArrived = onMessageArrived;
-
-      return () => {
-        client && client.disconnect();
+        timeout: 10,
+        keepAliveInterval: 60,
+        cleanSession: true,
+        reconnect: false
       };
+
+      // 开始连接
+      client.connect(connectOptions);
+
+    } catch (error) {
+      console.error('MQTT连接异常:', error);
+      attemptReconnect();
     }
-  }, [websocketUrl]);
+  };
+
+  const onConnectionLost = (responseObject) => {
+    if (responseObject.errorCode !== 0) {
+      console.error('MQTT连接丢失:', responseObject.errorMessage);
+      attemptReconnect();
+    }
+  };
+
+  const attemptReconnect = () => {
+    if (reconnectAttempts >= maxReconnectAttempts) {
+      console.warn(`已达到最大重连次数(${maxReconnectAttempts})，停止重连`);
+      return;
+    }
+
+    const delay = baseReconnectDelay * Math.pow(2, reconnectAttempts);
+    reconnectAttempts++;
+
+    console.log(`${delay/1000}秒后尝试第${reconnectAttempts}次重连...`);
+    reconnectTimer = setTimeout(() => {
+      // 检查客户端状态，避免重复连接
+      if (client && client.isConnected()) {
+        return;
+      }
+      connect();
+    }, delay);
+  };
+
+  // 开始连接
+  connect();
+
+  // 清理函数
+  return () => {
+    if (reconnectTimer) {
+      clearTimeout(reconnectTimer);
+    }
+    if (client) {
+      try {
+        if (client.isConnected()) {
+          client.disconnect();
+        }
+      } catch (error) {
+        console.error('断开连接时出错:', error);
+      }
+    }
+  };
+}, [websocketUrl]);
 
   const onMessageArrived = (data: any) => {
     const { payloadString } = data;
@@ -155,7 +222,7 @@ export const Index = () => {
       deviceId: info.installationId,
       status: info.robotStatus,
     };
-    setDeviceList([d]);
+    setDeviceList([d ]);
     if (info.taskFlowId) {
       handleLoadRoutes(info.deviceId);
     } else {

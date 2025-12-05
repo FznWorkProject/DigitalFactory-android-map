@@ -17,9 +17,9 @@ import orange from 'src/assets/images/main/orange_bg.png';
 const styleForPoint = (feature, normalPic, withDirPic) => {
   let url = '';
   if (feature.getProperties().isyawfix === false)
-    url = `static_assets/icon/${ normalPic}`;
+    url = `static_assets/icon/${normalPic}`;
   else
-    url = `static_assets/icon/${ withDirPic}`;
+    url = `static_assets/icon/${withDirPic}`;
   return [
     new Style({
       image: new Icon({
@@ -170,7 +170,7 @@ const styleForPolygon = (feature, select) => {
 
   let transparentHexStr = feature.getProperties().transparent.toString(16);
   if (transparentHexStr.length === 1)
-    transparentHexStr = `0${ transparentHexStr}`;
+    transparentHexStr = `0${transparentHexStr}`;
   // when selected, a border added.
   if (select) {
     /*
@@ -346,19 +346,30 @@ export const robotStyle = function (robot) {
         anchor: [0.5, 0.5],
         src: getRobotIcon(),
         rotateWithView: true
-      })
+      }),
     })
 
   ];
 };
 
-export const tralierStyle = function () {
+export const tralierStyle = function (data) {
   return [
     new Style({
       image: new Icon({
         anchor: [0.5, 0.5],
-        src: 'static_assets/icon/ic_tralier.png',
-        rotateWithView: true
+        src: 'static_assets/icon/ic_tralier.png', // 确认路径正确
+        rotateWithView: true,
+        scale: 0.3,
+        // 可选：加 size 固定图片尺寸（避免缩放异常）
+        // size: [30, 30],
+      }),
+      text: new Text({
+        text: data.deviceName, // 非空文字
+        font: '12px Arial, sans-serif', // 兼容所有浏览器的字体
+        fill: new Fill({ color: '#333' }), // 显式创建 Fill 实例（兼容 6.x）
+        stroke: new Stroke({ color: '#fff', width: 1 }), // 文字白边（增强可读性）
+        textAlign: 'center',
+        offsetY: -15, // 适中偏移量（根据图片大小微调）
       })
     })
   ];

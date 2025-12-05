@@ -44,7 +44,7 @@
     "wellknown": "^0.5.0"
   },
   "scripts": {
-    "start": "cross-env DISABLE_ESLINT_PLUGIN=true HTTPS=true react-app-rewired start",
+    "start": "cross-env DISABLE_ESLINT_PLUGIN=true react-app-rewired start",
     "report": "REACT_APP_ENV=report react-app-rewired build",
     "build:dev": "cross-env DISABLE_ESLINT_PLUGIN=true CONFIG_FILE=development react-app-rewired --max_old_space_size=4096 build",
     "build:test": "cross-env DISABLE_ESLINT_PLUGIN=true CONFIG_FILE=test react-app-rewired build",
