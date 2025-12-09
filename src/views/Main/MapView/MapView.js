@@ -86,6 +86,10 @@ export default class MapView extends Component {
     robotSource = null
     bgLayer = null
     bgSource = null
+    trackLinesSource = null
+    trackLinesLayer = null
+    trackPlanLinesSource = null
+    trackPlanLinesLayer = null
 
     constructor(props) {
         super(props);
@@ -141,6 +145,26 @@ export default class MapView extends Component {
             zIndex: 12
         });
         this.map.addLayer(this.linesLayer);
+
+        this.trackPlanLinesSource = new VectorSource();
+        this.trackPlanLinesLayer = new VectorLayer({
+            source: this.trackPlanLinesSource,
+            style: (feature) => {
+                return initStyle(feature, 3);
+            },
+            zIndex: 12
+        });
+        this.map.addLayer(this.trackPlanLinesLayer);
+
+        this.trackLinesSource = new VectorSource();
+        this.trackLinesLayer = new VectorLayer({
+            source: this.trackLinesSource,
+            style: (feature) => {
+                return initStyle(feature,0);
+            },
+            zIndex: 12
+        });
+        this.map.addLayer(this.trackLinesLayer);
 
         this.routeSource = new VectorSource();
         this.routeLayer = new VectorLayer({

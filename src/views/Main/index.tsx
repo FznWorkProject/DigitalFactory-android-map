@@ -33,21 +33,93 @@ let pointTypeEnums = [
   { desc: '充电桩', code: 4 },
 ];
 
-function parsePoints(points: string) {
-  // eslint-disable-next-line no-invalid-regexp
-  const reg1 = new RegExp('\\[', 'g');
-  const reg2 = new RegExp(']', 'g');
-  const pointsStr = points.replace(reg1, '').replace(reg2, '').split(',');
+// function parsePoints(points: string) {
+//   // eslint-disable-next-line no-invalid-regexp
+//   const reg1 = new RegExp('\\[', 'g');
+//   const reg2 = new RegExp(']', 'g');
+//   const pointsStr = points.replace(reg1, '').replace(reg2, '').split(',');
 
-  const res: number[][] = [];
-  const length = pointsStr.length / 2;
-  for (let i = 0; i < length; i++) {
-    if (!pointsStr[2 * i] || !pointsStr[2 * i + 1]) return;
-    const point = [Number.parseFloat(pointsStr[2 * i].replace(' ', '')),
-    Number.parseFloat(pointsStr[2 * i + 1].replace(' ', ''))];
-    res.push(point);
+//   const res: number[][] = [];
+//   const length = pointsStr.length / 2;
+//   for (let i = 0; i < length; i++) {
+//     const point = [Number.parseFloat(pointsStr[2 * i].replace(' ', '')),
+//     Number.parseFloat(pointsStr[2 * i + 1].replace(' ', ''))];
+//     res.push(point);
+//   }
+//   return res;
+// };
+
+function parseCoordinateString(str: string): number[][] {
+  const cleanStr = str?.trim() ?? '';
+  try {
+    const jsonStr = `[${cleanStr}]`;
+    return JSON.parse(jsonStr).map((item: any) => item.map((num: any) => Number(num)));
+  } catch (error) {
+    console.error('坐标解析失败：', error);
+    return [];
   }
-  return res;
+}
+
+// 2. 动态步长的均匀抽样（数据量越大，步长越大）
+function slimBySampling(coords: number[][]): number[][] {
+  if (coords.length <= 10) return coords; // 少量数据不瘦身
+
+  // 动态计算步长：数据量<100步长2，100-500步长5，>500步长10
+  let step = 2;
+  if (coords.length >= 100 && coords.length < 500) step = 5;
+  if (coords.length >= 500) step = 10;
+
+  // 保留首尾+按步长抽样中间（避免首尾丢失关键节点）
+  return coords.filter((_, idx) => idx === 0 || idx === coords.length - 1 || idx % step === 0);
+}
+
+/**
+ * 道格拉斯-普克算法精简坐标
+ * @param coords 原始坐标数组 [[x,y], [x,y], ...]
+ * @param tolerance 容差（越大精简越狠，单位：地图投影单位，如米）
+ * @returns 精简后的坐标
+ */
+function douglasPeucker(coords: number[][], tolerance: number): number[][] {
+  if (coords.length <= 2) return coords;
+
+  // 计算点到线段的垂直距离
+  const pointToSegmentDistance = (p: number[], a: number[], b: number[]): number => {
+    let x0 = p[0], y0 = p[1];
+    let x1 = a[0], y1 = a[1];
+    let x2 = b[0], y2 = b[1];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const lenSq = dx * dx + dy * dy;
+    if (lenSq === 0) return Math.hypot(x0 - x1, y0 - y1); // 线段是点
+    const t = Math.max(0, Math.min(1, ((x0 - x1) * dx + (y0 - y1) * dy) / lenSq));
+    const projX = x1 + t * dx;
+    const projY = y1 + t * dy;
+    return Math.hypot(x0 - projX, y0 - projY);
+  };
+
+  // 递归精简
+  const simplify = (points: number[][], tol: number): number[][] => {
+    let maxDist = 0;
+    let index = 0;
+    const end = points.length - 1;
+
+    for (let i = 1; i < end; i++) {
+      const dist = pointToSegmentDistance(points[i], points[0], points[end]);
+      if (dist > maxDist) {
+        maxDist = dist;
+        index = i;
+      }
+    }
+
+    if (maxDist > tol) {
+      const left = simplify(points.slice(0, index + 1), tol);
+      const right = simplify(points.slice(index), tol);
+      return [...left.slice(0, -1), ...right];
+    } else {
+      return [points[0], points[end]];
+    }
+  };
+  return simplify(coords, tolerance);
 }
 
 export const Index = () => {
@@ -226,7 +298,9 @@ useEffect(() => {
     if (info.taskFlowId) {
       handleLoadRoutes(info.deviceId);
     } else {
-      mapRef.current?.routeSource.clear();
+      mapRef.current?.trackLinesSource.clear();
+      mapRef.current?.trackPlanLinesSource.clear();
+      //mapRef.current?.routeSource.clear();
     }
   };
 
@@ -281,21 +355,33 @@ useEffect(() => {
   const handleLoadRoutes = (id: string) => {
     getExecutingTaskByDeviceId({ deviceId: id }).then(res => {
       if (res?.dtfTaskStepDTOList?.length) {
-        mapRef.current?.routeSource.clear();
         res.dtfTaskStepDTOList.forEach((point: any) => {
           if (!point.actualTrack) return;
-          const routes = parsePoints(point.actualTrack);
-          addLineToMap(routes);
+          const routes = parseCoordinateString(point.actualTrack);
+          // const slimRoutes = slimBySampling(routes);
+          if (point.planTrack){
+            const routesPlan = parseCoordinateString(point.planTrack);
+            // const slimRoutesPlan = slimBySampling(routesPlan);
+            addTrackPlanLinesToMap(routesPlan);
+          }
+          addTrackLineToMap(routes);
         });
       }
     });
   };
 
-  const addLineToMap = (points: any) => {
+  const addTrackLineToMap = (points: number[][]) => {
     const feature = new Feature({
       geometry: new LineString(points)
     });
-    mapRef.current?.routeSource.addFeature(feature);
+    mapRef.current?.trackLinesSource?.addFeature(feature);
+  };
+
+    const addTrackPlanLinesToMap = (points: number[][]) => {
+    const feature = new Feature({
+      geometry: new LineString(points)
+    });
+    mapRef.current?.trackPlanLinesSource?.addFeature(feature);
   };
 
   const handleLoadArea = useCallback((data) => {

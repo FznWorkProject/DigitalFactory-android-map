@@ -140,6 +140,7 @@ const colors = [
   '#1F5BFF',
   'rgba(199, 206, 216, 0.6)',
   '#C7CED8',
+  '#80f0c0'
 ];
 
 const styleForLineUnselected = (feature, type) => {
